@@ -15,10 +15,24 @@ const firaCode = Fira_Code({
   weight: ["400", "500"],
 });
 
+
 export const metadata: Metadata = {
   title: "Muhammed Murshid — Full-Stack Developer & SaaS Architect",
   description: "Software engineering portfolio of Muhammed Murshid. Specializing in multi-tenant SaaS architectures, WebSockets, Django, FastAPI, and Docker CD pipelines.",
   keywords: ["Muhammed Murshid", "SaaS Developer", "Full Stack Engineer", "Django REST", "FastAPI", "Docker", "AWS EC2"],
+  openGraph: {
+    title: "Muhammed Murshid — Full-Stack Developer & SaaS Architect",
+    description: "Software engineering portfolio of Muhammed Murshid. Specializing in multi-tenant SaaS architectures and real-time systems.",
+    url: "https://murshid.dev",
+    siteName: "Muhammed Murshid Portfolio",
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Muhammed Murshid — Full-Stack Developer & SaaS Architect",
+    description: "Software engineering portfolio of Muhammed Murshid. Specializing in multi-tenant SaaS architectures and real-time systems.",
+  },
 };
 
 export default function RootLayout({

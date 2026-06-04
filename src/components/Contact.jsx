@@ -5,16 +5,16 @@ import { Send, ArrowUpRight } from "lucide-react";
 
 export default function Contact() {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
-  const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
+  const [status, setStatus] = useState('idle');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) return;
 
     setStatus('sending');
 
     // Access standard global emailjs initialized from the root document layout
-    const globalEmailJS = (window as any).emailjs;
+    const globalEmailJS = window.emailjs;
 
     if (globalEmailJS) {
       const serviceID = "service_96ntbbu";
@@ -31,7 +31,7 @@ export default function Contact() {
           setStatus('success');
           setFormData({ name: "", email: "", message: "" });
         })
-        .catch((err: any) => {
+        .catch((err) => {
           console.error("EmailJS Error:", err);
           setStatus('error');
         });
@@ -78,10 +78,10 @@ export default function Contact() {
                 <a href="https://github.com/murshidmhd" target="_blank" rel="noopener noreferrer" className="text-sm hover:underline underline-offset-4 flex items-center gap-1">
                   GitHub <ArrowUpRight className="w-3 h-3" />
                 </a>
-                <a href="https://linkedin.com/in/murshid-muhammed-580478298" target="_blank" rel="noopener noreferrer" className="text-sm hover:underline underline-offset-4 flex items-center gap-1">
+                <a href="https://www.linkedin.com/in/murshid70/" target="_blank" rel="noopener noreferrer" className="text-sm hover:underline underline-offset-4 flex items-center gap-1">
                   LinkedIn <ArrowUpRight className="w-3 h-3" />
                 </a>
-                <a href="https://www.instagram.com/mursh1d_7?igsh=bTd6bW8xeDFvOGNy" target="_blank" rel="noopener noreferrer" className="text-sm hover:underline underline-offset-4 flex items-center gap-1">
+                <a href="https://www.instagram.com/mursh1d_7/#" target="_blank" rel="noopener noreferrer" className="text-sm hover:underline underline-offset-4 flex items-center gap-1">
                   Instagram <ArrowUpRight className="w-3 h-3" />
                 </a>
               </div>
@@ -138,7 +138,7 @@ export default function Contact() {
             {/* Status messages */}
             {status === 'success' && (
               <div className="mb-4 px-3 py-2 rounded border border-green-300 bg-green-50 text-xs text-green-800">
-                Message sent successfully. I'll get back to you soon.
+                Message sent successfully. I&apos;ll get back to you soon.
               </div>
             )}
             {status === 'error' && (

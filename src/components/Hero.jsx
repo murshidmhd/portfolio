@@ -7,19 +7,33 @@ export default function Hero() {
   return (
     <section className="py-16 md:py-24 border-b border-[var(--border)]">
 
-      {/* Status line */}
-      <div className="flex items-center gap-2 mb-8">
-        <span className="w-1.5 h-1.5 rounded-full bg-green-600" />
-        <span className="text-xs text-[var(--ink-muted)] mono">Available for work</span>
-      </div>
+      {/* Hero content with Profile Image */}
+      <div className="flex flex-col-reverse md:flex-row md:items-center justify-between gap-6 mb-8">
+        <div className="flex-1">
+          {/* Status line */}
+          <div className="flex items-center gap-2 mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-green-600" />
+            <span className="text-xs text-[var(--ink-muted)] mono">Available for work</span>
+          </div>
 
-      {/* Name and role */}
-      <h1 className="text-4xl md:text-5xl font-semibold tracking-tight leading-tight">
-        Muhammed Murshid
-      </h1>
-      <p className="text-lg text-[var(--ink-light)] mt-3">
-        Full-Stack Developer & SaaS Architect
-      </p>
+          {/* Name and role */}
+          <h1 className="text-4xl md:text-5xl font-semibold tracking-tight leading-tight">
+            Muhammed Murshid
+          </h1>
+          <h2 className="text-lg text-[var(--ink-light)] mt-3">
+            Python & Full-Stack Developer | SaaS Architect
+          </h2>
+        </div>
+        
+        {/* Profile Image */}
+        <div className="relative w-48 h-48 md:w-64 md:h-64 flex-shrink-0">
+          <img
+            src="/profile.png"
+            alt="Muhammed Murshid"
+            className="w-full h-full object-cover rounded-full border border-[var(--border)] grayscale hover:grayscale-0 transition-all duration-500 shadow-sm"
+          />
+        </div>
+      </div>
 
       {/* Bio */}
       <p className="text-sm text-[var(--ink-muted)] max-w-xl mt-6 leading-relaxed">
@@ -33,6 +47,14 @@ export default function Hero() {
           className="px-5 py-2 text-xs font-medium bg-[var(--ink)] text-[var(--cream)] rounded hover:opacity-90 transition-opacity"
         >
           View Projects
+        </a>
+        <a
+          href="/Muhammed_Murshid_Python_Developer.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="px-5 py-2 text-xs font-medium border border-[var(--border)] rounded hover:border-[var(--ink)] transition-colors flex items-center gap-1"
+        >
+          Resume
         </a>
         <a
           href="#contact"
@@ -50,7 +72,7 @@ export default function Hero() {
             GitHub <ArrowUpRight className="w-3 h-3" />
           </a>
           <a
-            href="https://linkedin.com/in/murshid-muhammed-580478298"
+            href="https://www.linkedin.com/in/murshid70/"
             target="_blank"
             rel="noopener noreferrer"
             className="text-xs hover:text-[var(--ink)] transition-colors flex items-center gap-1"
