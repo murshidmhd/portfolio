@@ -13,7 +13,6 @@ export default function Contact() {
 
     setStatus('sending');
 
-    // Access standard global emailjs initialized from the root document layout
     const globalEmailJS = window.emailjs;
 
     if (globalEmailJS) {
@@ -36,7 +35,6 @@ export default function Contact() {
           setStatus('error');
         });
     } else {
-      // Fallback in case EmailJS is not loaded yet in client context
       console.warn("EmailJS script not loaded in window context.");
       setTimeout(() => {
         setStatus('success');
@@ -48,7 +46,7 @@ export default function Contact() {
   return (
     <section className="py-16" id="contact">
 
-      <h2 className="text-xl font-semibold tracking-tight">Contact</h2>
+      <h2 className="text-xl font-semibold tracking-tight text-[var(--ink)]">Contact</h2>
       <p className="text-xs text-[var(--ink-muted)] mt-1 mb-10">Get in touch for projects, collaborations, or opportunities.</p>
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
@@ -58,30 +56,30 @@ export default function Contact() {
           <div className="space-y-6">
             <div>
               <span className="text-[10px] text-[var(--ink-muted)] uppercase tracking-wider block mb-1">Email</span>
-              <a href="mailto:muhammadmurshid65@gmail.com" className="text-sm hover:underline underline-offset-4">
+              <a href="mailto:muhammadmurshid65@gmail.com" className="text-sm hover:text-[var(--accent)] hover:underline underline-offset-4">
                 muhammadmurshid65@gmail.com
               </a>
             </div>
             <div>
               <span className="text-[10px] text-[var(--ink-muted)] uppercase tracking-wider block mb-1">WhatsApp</span>
-              <a href="https://wa.me/917012046930" target="_blank" rel="noopener noreferrer" className="text-sm hover:underline underline-offset-4 flex items-center gap-1">
+              <a href="https://wa.me/917012046930" target="_blank" rel="noopener noreferrer" className="text-sm hover:text-[var(--accent)] hover:underline underline-offset-4 flex items-center gap-1">
                 +91 70120 46930 <ArrowUpRight className="w-3 h-3" />
               </a>
             </div>
             <div>
               <span className="text-[10px] text-[var(--ink-muted)] uppercase tracking-wider block mb-1">Location</span>
-              <span className="text-sm">Malappuram, Kerala, India</span>
+              <span className="text-sm text-[var(--ink-light)]">Malappuram, Kerala, India</span>
             </div>
             <div>
               <span className="text-[10px] text-[var(--ink-muted)] uppercase tracking-wider block mb-1">Profiles</span>
               <div className="flex flex-col gap-1">
-                <a href="https://github.com/murshidmhd" target="_blank" rel="noopener noreferrer" className="text-sm hover:underline underline-offset-4 flex items-center gap-1">
+                <a href="https://github.com/murshidmhd" target="_blank" rel="noopener noreferrer" className="text-sm hover:text-[var(--accent)] hover:underline underline-offset-4 flex items-center gap-1">
                   GitHub <ArrowUpRight className="w-3 h-3" />
                 </a>
-                <a href="https://www.linkedin.com/in/murshid70/" target="_blank" rel="noopener noreferrer" className="text-sm hover:underline underline-offset-4 flex items-center gap-1">
+                <a href="https://www.linkedin.com/in/murshid70/" target="_blank" rel="noopener noreferrer" className="text-sm hover:text-[var(--accent)] hover:underline underline-offset-4 flex items-center gap-1">
                   LinkedIn <ArrowUpRight className="w-3 h-3" />
                 </a>
-                <a href="https://www.instagram.com/mursh1d_7/#" target="_blank" rel="noopener noreferrer" className="text-sm hover:underline underline-offset-4 flex items-center gap-1">
+                <a href="https://www.instagram.com/mursh1d_7/#" target="_blank" rel="noopener noreferrer" className="text-sm hover:text-[var(--accent)] hover:underline underline-offset-4 flex items-center gap-1">
                   Instagram <ArrowUpRight className="w-3 h-3" />
                 </a>
               </div>
@@ -91,7 +89,7 @@ export default function Contact() {
 
         {/* Right: Form */}
         <div className="md:col-span-8">
-          <form onSubmit={handleSubmit} className="border border-[var(--border)] rounded p-6">
+          <form onSubmit={handleSubmit} className="border border-[var(--border)] hover:border-[var(--accent)] transition-all duration-300 rounded p-6">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
               <div className="flex flex-col gap-1.5">
                 <label htmlFor="form-name" className="text-[10px] text-[var(--ink-muted)] uppercase tracking-wider">Name</label>
@@ -103,7 +101,7 @@ export default function Contact() {
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder="Your name"
-                  className="px-3 py-2 rounded border border-[var(--border)] bg-[var(--surface)] text-sm outline-none focus:border-[var(--ink)] transition-colors placeholder-[var(--ink-muted)]"
+                  className="px-3 py-2 rounded border border-[var(--border)] bg-[var(--surface)] text-sm outline-none focus:border-[var(--accent)] transition-colors placeholder-[var(--ink-muted)]/60 text-[var(--ink)]"
                 />
               </div>
               <div className="flex flex-col gap-1.5">
@@ -116,7 +114,7 @@ export default function Contact() {
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   placeholder="Your email"
-                  className="px-3 py-2 rounded border border-[var(--border)] bg-[var(--surface)] text-sm outline-none focus:border-[var(--ink)] transition-colors placeholder-[var(--ink-muted)]"
+                  className="px-3 py-2 rounded border border-[var(--border)] bg-[var(--surface)] text-sm outline-none focus:border-[var(--accent)] transition-colors placeholder-[var(--ink-muted)]/60 text-[var(--ink)]"
                 />
               </div>
             </div>
@@ -131,7 +129,7 @@ export default function Contact() {
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                 placeholder="Tell me about your project..."
-                className="px-3 py-2 rounded border border-[var(--border)] bg-[var(--surface)] text-sm outline-none focus:border-[var(--ink)] transition-colors resize-none placeholder-[var(--ink-muted)]"
+                className="px-3 py-2 rounded border border-[var(--border)] bg-[var(--surface)] text-sm outline-none focus:border-[var(--accent)] transition-colors resize-none placeholder-[var(--ink-muted)]/60 text-[var(--ink)] leading-relaxed"
               />
             </div>
 
@@ -150,13 +148,13 @@ export default function Contact() {
             <button
               type="submit"
               disabled={status === 'sending'}
-              className="w-full py-2.5 rounded text-xs font-medium bg-[var(--ink)] text-[var(--cream)] hover:opacity-90 disabled:opacity-50 transition-opacity flex items-center justify-center gap-2"
+              className="w-full py-2.5 rounded text-xs font-medium bg-[var(--accent)] text-[var(--cream)] hover:opacity-90 disabled:opacity-50 transition-opacity flex items-center justify-center gap-2 cursor-pointer active:scale-98"
             >
               {status === 'sending' ? (
                 <span>Sending...</span>
               ) : (
                 <>
-                  <Send className="w-3 h-3" />
+                  <Send className="w-3.5 h-3.5" />
                   <span>Send Message</span>
                 </>
               )}

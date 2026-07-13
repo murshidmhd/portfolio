@@ -3,18 +3,35 @@
 @theme {
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-mono: var(--font-fira-mono), monospace;
+  --font-serif: var(--font-serif), Georgia, serif;
+  --font-display: var(--font-display), "Oswald", sans-serif;
 }
 
 :root {
-  --cream: #f5f0e8;
-  --cream-dark: #ebe5d9;
-  --ink: #1a1a1a;
-  --ink-light: #555;
-  --ink-muted: #999;
-  --border: #d6d0c4;
-  --border-light: #e8e2d6;
-  --surface: #faf6ef;
-  --accent: #1a1a1a;
+  /* Warm magazine cream light theme */
+  --cream: #f6f3ea;
+  --cream-dark: #ebe6d9;
+  --ink: #111111;
+  --ink-light: #3e4246;
+  --ink-muted: #8c887d;
+  --border: #e0dbcf;
+  --border-light: #eae5dc;
+  --surface: #faf9f6;
+  
+  /* Earthy Editorial Accents */
+  --terracotta: #c9623b;
+  --terracotta-light: #f2e2db;
+  --sage: #5b7667;
+  --sage-light: #e6ede8;
+  --ochre: #dcae1d;
+  --ochre-light: #f7f1db;
+  
+  --accent: var(--terracotta);
+  --accent-light: var(--terracotta-light);
+  --accent-green: var(--sage);
+  --accent-green-light: var(--sage-light);
+  --accent-yellow: var(--ochre);
+  --accent-yellow-light: var(--ochre-light);
 }
 
 body {
@@ -24,26 +41,62 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Transitions for editorial theme */
+*, *::before, *::after {
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
 ::selection {
-  background-color: var(--ink);
+  background-color: var(--terracotta);
   color: var(--cream);
 }
 
 ::-webkit-scrollbar {
-  width: 4px;
+  width: 5px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
   background: var(--border);
-  border-radius: 2px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--ink-muted);
 }
 
-/* Utility */
-.mono {
-  font-family: var(--font-mono);
+/* Custom font utilities */
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+/* Circular spinning text stamp helper */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+
+/* Image zoom transition */
+.image-zoom {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease;
+}
+
+/* Subtle line separation */
+.divider-line {
+  border-top: 1px solid var(--border);
 }

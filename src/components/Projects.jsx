@@ -43,7 +43,7 @@ const projects = [
 export default function Projects() {
   return (
     <section className="py-16 border-b border-[var(--border)]" id="projects">
-      <h2 className="text-xl font-semibold tracking-tight">Projects</h2>
+      <h2 className="text-xl font-semibold tracking-tight text-[var(--ink)]">Projects</h2>
       <p className="text-xs text-[var(--ink-muted)] mt-1 mb-10">
         Things I&apos;ve built from scratch.
       </p>
@@ -52,19 +52,19 @@ export default function Projects() {
         {projects.map((project) => (
           <div
             key={project.title}
-            className="border border-[var(--border)] rounded overflow-hidden"
+            className="border border-[var(--border)] rounded overflow-hidden hover:border-[var(--accent)] transition-all duration-300 group"
           >
             {/* Header */}
             <div className="px-6 py-4 border-b border-[var(--border)] flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <span
                   className={`w-2 h-2 rounded-full ${
-                    project.status === "live" ? "bg-green-600" : "bg-[var(--ink-muted)]"
+                    project.status === "live" ? "bg-[var(--accent-green)]" : "bg-[var(--ink-muted)]"
                   }`}
                 />
                 <div>
-                  <h3 className="text-sm font-semibold">{project.title}</h3>
-                  <span className="text-[11px] text-[var(--ink-muted)]">
+                  <h3 className="text-sm font-semibold text-[var(--ink)]">{project.title}</h3>
+                  <span className="text-[11px] text-[var(--ink-muted)] font-light">
                     {project.subtitle}
                   </span>
                 </div>
@@ -77,7 +77,7 @@ export default function Projects() {
                     href={project.links.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors flex items-center gap-1"
+                    className="text-xs text-[var(--ink-muted)] hover:text-[var(--accent)] transition-colors flex items-center gap-1 font-medium"
                   >
                     GitHub <ArrowUpRight className="w-3 h-3" />
                   </a>
@@ -87,7 +87,7 @@ export default function Projects() {
                     href={project.links.live}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors flex items-center gap-1"
+                    className="text-xs text-[var(--ink-muted)] hover:text-[var(--accent)] transition-colors flex items-center gap-1 font-medium"
                   >
                     Live <ArrowUpRight className="w-3 h-3" />
                   </a>
@@ -110,7 +110,7 @@ export default function Projects() {
                       key={i}
                       className="flex items-start gap-2 text-xs text-[var(--ink-muted)]"
                     >
-                      <span className="text-[var(--ink)] mt-0.5 flex-shrink-0">—</span>
+                      <span className="text-[var(--accent)] mt-0.5 flex-shrink-0 font-bold">—</span>
                       <span>{item}</span>
                     </div>
                   ))}
@@ -121,7 +121,7 @@ export default function Projects() {
                   {project.tech.map((t) => (
                     <span
                       key={t}
-                      className="px-2.5 py-1 text-[10px] mono rounded border border-[var(--border)] text-[var(--ink-light)] bg-[var(--surface)]"
+                      className="px-2.5 py-1 text-[10px] mono rounded border border-[var(--border)] text-[var(--ink-light)] bg-[var(--surface)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors duration-200"
                     >
                       {t}
                     </span>

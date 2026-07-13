@@ -9,36 +9,36 @@ import Contact from "@/components/Contact";
 
 export default function Home() {
   return (
-    <main className="min-h-screen w-full">
+    <main className="min-h-screen w-full bg-[var(--cream)]">
 
       {/* Top bar */}
-      <header className="sticky top-0 z-50 w-full bg-[rgba(245,240,232,0.8)] backdrop-blur-md border-b border-[rgba(214,208,196,0.4)] transition-all duration-300">
+      <header className="sticky top-0 z-50 w-full bg-[var(--cream)]/80 backdrop-blur-md border-b border-[var(--border)] transition-all duration-300">
         <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
           <span className="text-sm font-semibold tracking-tight">
-            murshid<span className="text-[var(--ink-muted)]">.dev</span>
+            murshid<span className="text-[var(--accent)] font-bold">.dev</span>
           </span>
           <nav className="flex gap-8 text-xs font-medium">
             <a
               href="#skills"
-              className="relative py-1 text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors duration-300 after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-[var(--ink)] hover:after:w-full after:transition-all after:duration-300"
+              className="relative py-1 text-[var(--ink-muted)] hover:text-[var(--accent)] transition-colors duration-300 after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-[var(--accent)] hover:after:w-full after:transition-all after:duration-300"
             >
               Skills
             </a>
             <a
               href="#projects"
-              className="relative py-1 text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors duration-300 after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-[var(--ink)] hover:after:w-full after:transition-all after:duration-300"
+              className="relative py-1 text-[var(--ink-muted)] hover:text-[var(--accent)] transition-colors duration-300 after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-[var(--accent)] hover:after:w-full after:transition-all after:duration-300"
             >
               Projects
             </a>
             <a
               href="#architecture"
-              className="relative py-1 text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors duration-300 after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-[var(--ink)] hover:after:w-full after:transition-all after:duration-300"
+              className="relative py-1 text-[var(--ink-muted)] hover:text-[var(--accent)] transition-colors duration-300 after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-[var(--accent)] hover:after:w-full after:transition-all after:duration-300"
             >
               Architecture
             </a>
             <a
               href="#contact"
-              className="relative py-1 text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors duration-300 after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-[var(--ink)] hover:after:w-full after:transition-all after:duration-300"
+              className="relative py-1 text-[var(--ink-muted)] hover:text-[var(--accent)] transition-colors duration-300 after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-[var(--accent)] hover:after:w-full after:transition-all after:duration-300"
             >
               Contact
             </a>
@@ -56,7 +56,7 @@ export default function Home() {
       </div>
 
       {/* Footer */}
-      <footer className="border-t border-[var(--border)]">
+      <footer className="border-t border-[var(--border)] bg-[var(--surface)]">
         <div className="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between text-xs text-[var(--ink-muted)]">
           <span>© {new Date().getFullYear()} Muhammed Murshid</span>
           <span className="mono text-[10px]">React · Django · FastAPI · Docker</span>

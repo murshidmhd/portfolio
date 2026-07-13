@@ -12,15 +12,15 @@ export default function Hero() {
         <div className="flex-1">
           {/* Status line */}
           <div className="flex items-center gap-2 mb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-green-600" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-green)]" />
             <span className="text-xs text-[var(--ink-muted)] mono">Available for work</span>
           </div>
 
           {/* Name and role */}
-          <h1 className="text-4xl md:text-5xl font-semibold tracking-tight leading-tight">
+          <h1 className="text-4xl md:text-5xl font-semibold tracking-tight leading-tight text-[var(--ink)]">
             Muhammed Murshid
           </h1>
-          <h2 className="text-lg text-[var(--ink-light)] mt-3">
+          <h2 className="text-lg text-[var(--accent)] font-medium mt-3">
             Python & Full-Stack Developer | SaaS Architect
           </h2>
         </div>
@@ -30,7 +30,7 @@ export default function Hero() {
           <img
             src="/profile.png"
             alt="Muhammed Murshid"
-            className="w-full h-full object-cover rounded-full border border-[var(--border)] grayscale hover:grayscale-0 transition-all duration-500 shadow-sm"
+            className="w-full h-full object-cover rounded-full border border-[var(--border)] hover:border-[var(--accent)] grayscale hover:grayscale-0 transition-all duration-500 shadow-sm"
           />
         </div>
       </div>
@@ -44,7 +44,7 @@ export default function Hero() {
       <div className="flex flex-wrap items-center gap-6 mt-8">
         <a
           href="#projects"
-          className="px-5 py-2 text-xs font-medium bg-[var(--ink)] text-[var(--cream)] rounded hover:opacity-90 transition-opacity"
+          className="px-5 py-2 text-xs font-medium bg-[var(--accent)] text-[var(--cream)] rounded hover:opacity-90 transition-opacity cursor-pointer"
         >
           View Projects
         </a>
@@ -52,13 +52,13 @@ export default function Hero() {
           href="/Muhammed_Murshid_Python_Developer.pdf"
           target="_blank"
           rel="noopener noreferrer"
-          className="px-5 py-2 text-xs font-medium border border-[var(--border)] rounded hover:border-[var(--ink)] transition-colors flex items-center gap-1"
+          className="px-5 py-2 text-xs font-medium border border-[var(--border)] text-[var(--ink-light)] rounded hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors flex items-center gap-1 cursor-pointer"
         >
           Resume
         </a>
         <a
           href="#contact"
-          className="px-5 py-2 text-xs font-medium border border-[var(--border)] rounded hover:border-[var(--ink)] transition-colors"
+          className="px-5 py-2 text-xs font-medium border border-[var(--border)] text-[var(--ink-light)] rounded hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
         >
           Contact
         </a>
@@ -67,7 +67,7 @@ export default function Hero() {
             href="https://github.com/murshidmhd"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs hover:text-[var(--ink)] transition-colors flex items-center gap-1"
+            className="text-xs hover:text-[var(--accent)] transition-colors flex items-center gap-1"
           >
             GitHub <ArrowUpRight className="w-3 h-3" />
           </a>
@@ -75,7 +75,7 @@ export default function Hero() {
             href="https://www.linkedin.com/in/murshid70/"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs hover:text-[var(--ink)] transition-colors flex items-center gap-1"
+            className="text-xs hover:text-[var(--accent)] transition-colors flex items-center gap-1"
           >
             LinkedIn <ArrowUpRight className="w-3 h-3" />
           </a>
@@ -83,7 +83,7 @@ export default function Hero() {
             href="https://wa.me/917012046930"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs hover:text-[var(--ink)] transition-colors flex items-center gap-1"
+            className="text-xs hover:text-[var(--accent)] transition-colors flex items-center gap-1"
           >
             WhatsApp <ArrowUpRight className="w-3 h-3" />
           </a>
@@ -94,19 +94,19 @@ export default function Hero() {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-px mt-14 border border-[var(--border)] rounded overflow-hidden">
         <div className="bg-[var(--surface)] p-4">
           <span className="text-[10px] text-[var(--ink-muted)] uppercase tracking-wider block">Stack</span>
-          <span className="text-sm font-medium mt-1 block">Django · React · FastAPI</span>
+          <span className="text-sm font-medium mt-1 block text-[var(--ink)]">Django · React · FastAPI</span>
         </div>
         <div className="bg-[var(--surface)] p-4">
           <span className="text-[10px] text-[var(--ink-muted)] uppercase tracking-wider block">Focus</span>
-          <span className="text-sm font-medium mt-1 block">Multi-tenant SaaS</span>
+          <span className="text-sm font-medium mt-1 block text-[var(--ink)]">Multi-tenant SaaS</span>
         </div>
         <div className="bg-[var(--surface)] p-4">
           <span className="text-[10px] text-[var(--ink-muted)] uppercase tracking-wider block">Infra</span>
-          <span className="text-sm font-medium mt-1 block">Docker · AWS · CI/CD</span>
+          <span className="text-sm font-medium mt-1 block text-[var(--ink)]">Docker · AWS · CI/CD</span>
         </div>
         <div className="bg-[var(--surface)] p-4">
           <span className="text-[10px] text-[var(--ink-muted)] uppercase tracking-wider block">Real-time</span>
-          <span className="text-sm font-medium mt-1 block">WebSockets · Redis</span>
+          <span className="text-sm font-medium mt-1 block text-[var(--ink)]">WebSockets · Redis</span>
         </div>
       </div>
 

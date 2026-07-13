@@ -178,11 +178,37 @@ export default function SaaSVisualizer() {
     return index !== -1 && index < currentStep;
   };
 
+  // Color code system log highlights dynamically
+  const highlightLog = (text) => {
+    const emojiMatch = text.match(/^([^a-zA-Z0-9[\]]*)(.*)/);
+    const emoji = emojiMatch ? emojiMatch[1] : "";
+    const remainingText = emojiMatch ? emojiMatch[2] : text;
+
+    const tagMatch = remainingText.match(/^(\[[A-Z-]+\])(.*)/);
+    if (!tagMatch) return <span>{text}</span>;
+
+    const [, tag, rest] = tagMatch;
+    let colorClass = "text-[var(--accent)]";
+    if (tag === "[CLIENT]") colorClass = "text-cyan-400";
+    if (tag === "[NGINX]") colorClass = "text-[var(--accent-yellow)]";
+    if (tag === "[MIDDLEWARE]") colorClass = "text-orange-400";
+    if (tag === "[DJANGO]" || tag === "[FASTAPI]") colorClass = "text-[var(--accent-green)]";
+    if (tag === "[DATABASE]" || tag === "[REDIS]") colorClass = "text-rose-400";
+
+    return (
+      <span className="font-mono text-xs">
+        <span className="mr-1.5">{emoji}</span>
+        <span className={`${colorClass} font-bold mr-1.5`}>{tag}</span>
+        <span className="text-[var(--cream)]/90">{rest}</span>
+      </span>
+    );
+  };
+
   return (
     <section className="py-16 border-b border-[var(--border)]" id="architecture">
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-8">
         <div>
-          <h2 className="text-xl font-semibold tracking-tight">SaaS Architecture Sandbox</h2>
+          <h2 className="text-xl font-semibold tracking-tight text-[var(--ink)]">SaaS Architecture Sandbox</h2>
           <p className="text-xs text-[var(--ink-muted)] mt-1">
             Visualizing dynamic request routing, isolation middleware, and real-time backend state machines.
           </p>
@@ -192,20 +218,20 @@ export default function SaaSVisualizer() {
         <div className="flex gap-1.5 mt-4 md:mt-0">
           <button
             onClick={() => handleTypeChange("http")}
-            className={`px-3 py-1.5 rounded text-xs transition-colors ${
+            className={`px-3 py-1.5 rounded text-xs transition-colors cursor-pointer ${
               simulationType === "http"
-                ? "bg-[var(--ink)] text-[var(--cream)]"
-                : "text-[var(--ink-muted)] hover:text-[var(--ink)] border border-transparent hover:border-[var(--border)]"
+                ? "bg-[var(--accent)] text-[var(--cream)]"
+                : "text-[var(--ink-muted)] hover:text-[var(--accent)] border border-transparent hover:border-[var(--border)]"
             }`}
           >
             HTTP Request (Django REST)
           </button>
           <button
             onClick={() => handleTypeChange("ws")}
-            className={`px-3 py-1.5 rounded text-xs transition-colors ${
+            className={`px-3 py-1.5 rounded text-xs transition-colors cursor-pointer ${
               simulationType === "ws"
-                ? "bg-[var(--ink)] text-[var(--cream)]"
-                : "text-[var(--ink-muted)] hover:text-[var(--ink)] border border-transparent hover:border-[var(--border)]"
+                ? "bg-[var(--accent)] text-[var(--cream)]"
+                : "text-[var(--ink-muted)] hover:text-[var(--accent)] border border-transparent hover:border-[var(--border)]"
             }`}
           >
             WebSocket Handshake (FastAPI)
@@ -226,41 +252,41 @@ export default function SaaSVisualizer() {
               <div
                 className={`p-3 border rounded text-center transition-all duration-300 ${
                   isNodeActive("client")
-                    ? "border-[var(--ink)] shadow-md scale-102 bg-[var(--cream)]"
+                    ? "border-[var(--accent)] shadow-md scale-102 bg-[var(--accent-light)]/20"
                     : isNodeVisited("client")
-                    ? "border-[var(--border)] opacity-80"
+                    ? "border-[var(--ink)] opacity-85"
                     : "border-[var(--border)] opacity-60"
                 }`}
               >
                 <div className="flex justify-center mb-1.5">
-                  <Activity className={`w-5 h-5 ${isNodeActive("client") ? "text-[var(--ink)] animate-pulse" : "text-[var(--ink-light)]"}`} />
+                  <Activity className={`w-5 h-5 ${isNodeActive("client") ? "text-[var(--accent)] animate-pulse" : "text-[var(--ink-light)]"}`} />
                 </div>
-                <span className="text-xs font-semibold block">Client App</span>
-                <span className="text-[10px] text-[var(--ink-muted)] block mono truncate mt-0.5">
+                <span className="text-xs font-semibold block text-[var(--ink)]">Client App</span>
+                <span className="text-[10px] text-[var(--ink-muted)] block mono truncate mt-0.5 font-light">
                   {simulationType === "http" ? "GET /api/profile" : "wss://ws/alerts"}
                 </span>
               </div>
 
               {/* Arrow */}
               <div className="flex items-center justify-center text-[var(--border)]">
-                <ArrowRight className={`w-4 h-4 ${currentStep === 0 && isSimulating ? "text-[var(--ink)] animate-bounce" : ""}`} />
+                <ArrowRight className={`w-4 h-4 ${currentStep === 0 && isSimulating ? "text-[var(--accent)] animate-bounce" : "text-[var(--border)]"}`} />
               </div>
 
               {/* Node: Nginx */}
               <div
                 className={`p-3 border rounded text-center transition-all duration-300 ${
                   isNodeActive("nginx")
-                    ? "border-[var(--ink)] shadow-md scale-102 bg-[var(--cream)]"
+                    ? "border-[var(--accent)] shadow-md scale-102 bg-[var(--accent-light)]/20"
                     : isNodeVisited("nginx")
-                    ? "border-[var(--border)] opacity-80"
+                    ? "border-[var(--ink)] opacity-85"
                     : "border-[var(--border)] opacity-60"
                 }`}
               >
                 <div className="flex justify-center mb-1.5">
-                  <Server className={`w-5 h-5 ${isNodeActive("nginx") ? "text-[var(--ink)]" : "text-[var(--ink-light)]"}`} />
+                  <Server className={`w-5 h-5 ${isNodeActive("nginx") ? "text-[var(--accent)]" : "text-[var(--ink-light)]"}`} />
                 </div>
-                <span className="text-xs font-semibold block">Nginx Gateway</span>
-                <span className="text-[10px] text-[var(--ink-muted)] block mono mt-0.5">Reverse Proxy</span>
+                <span className="text-xs font-semibold block text-[var(--ink)]">Nginx Gateway</span>
+                <span className="text-[10px] text-[var(--ink-muted)] block mono mt-0.5 font-light">Reverse Proxy</span>
               </div>
             </div>
 
@@ -273,17 +299,17 @@ export default function SaaSVisualizer() {
               <div
                 className={`p-3 border rounded text-center w-2/3 transition-all duration-300 relative z-10 ${
                   isNodeActive("middleware")
-                    ? "border-[var(--ink)] shadow-md scale-102 bg-[var(--cream)]"
+                    ? "border-[var(--accent)] shadow-md scale-102 bg-[var(--accent-light)]/20"
                     : isNodeVisited("middleware")
-                    ? "border-[var(--border)] opacity-80"
+                    ? "border-[var(--ink)] opacity-85"
                     : "border-[var(--border)] opacity-60"
                 }`}
               >
                 <div className="flex justify-center mb-1.5">
-                  <ShieldCheck className={`w-5 h-5 ${isNodeActive("middleware") ? "text-[var(--ink)]" : "text-[var(--ink-light)]"}`} />
+                  <ShieldCheck className={`w-5 h-5 ${isNodeActive("middleware") ? "text-[var(--accent)]" : "text-[var(--ink-light)]"}`} />
                 </div>
-                <span className="text-xs font-semibold block">Subdomain Tenant Middleware</span>
-                <span className="text-[10px] text-[var(--ink-muted)] block mono mt-0.5">Resolves: customer_a schema</span>
+                <span className="text-xs font-semibold block text-[var(--ink)]">Subdomain Tenant Middleware</span>
+                <span className="text-[10px] text-[var(--ink-muted)] block mono mt-0.5 font-light">Resolves: customer_a schema</span>
               </div>
             </div>
 
@@ -297,7 +323,7 @@ export default function SaaSVisualizer() {
                   className={`p-4 border rounded transition-all duration-300 flex flex-col justify-between ${
                     simulationType === "http"
                       ? isNodeActive("app") || isNodeActive("db")
-                        ? "border-[var(--ink)] bg-[var(--cream-dark)]/15"
+                        ? "border-[var(--accent)] bg-[var(--accent-light)]/10"
                         : "border-[var(--border)] opacity-80"
                       : "border-[var(--border-light)] opacity-25 pointer-events-none"
                   }`}
@@ -305,24 +331,24 @@ export default function SaaSVisualizer() {
                   <div className="mb-4">
                     <span className="text-[9px] uppercase tracking-widest mono text-[var(--ink-muted)] block mb-1">HTTP Pipeline</span>
                     <div className={`p-3 border rounded text-center transition-all bg-[var(--surface)] ${
-                      isNodeActive("app") ? "border-[var(--ink)] shadow bg-[var(--cream)]" : "border-[var(--border)]"
+                      isNodeActive("app") ? "border-[var(--accent)] shadow bg-[var(--accent-light)]/20" : "border-[var(--border)]"
                     }`}>
                       <Server className="w-4 h-4 mx-auto mb-1 text-[var(--ink-light)]" />
-                      <span className="text-xs font-semibold block">Django REST</span>
-                      <span className="text-[9px] text-[var(--ink-muted)] mono">WSGI Application</span>
+                      <span className="text-xs font-semibold block text-[var(--ink)]">Django REST</span>
+                      <span className="text-[9px] text-[var(--ink-muted)] mono font-light">WSGI Application</span>
                     </div>
                   </div>
 
                   <div className="flex justify-center text-[var(--border)] my-1.5">
-                    <span className="text-xs">↓</span>
+                    <span className="text-xs font-serif font-bold">↓</span>
                   </div>
 
                   <div className={`p-3 border rounded text-center transition-all bg-[var(--surface)] ${
-                    isNodeActive("db") ? "border-[var(--ink)] shadow bg-[var(--cream)]" : "border-[var(--border)]"
+                    isNodeActive("db") ? "border-[var(--accent)] shadow bg-[var(--accent-light)]/20" : "border-[var(--border)]"
                   }`}>
                     <Database className="w-4 h-4 mx-auto mb-1 text-[var(--ink-light)]" />
-                    <span className="text-xs font-semibold block">PostgreSQL</span>
-                    <span className="text-[9px] text-[var(--ink-muted)] mono">schema: customer_a</span>
+                    <span className="text-xs font-semibold block text-[var(--ink)]">PostgreSQL</span>
+                    <span className="text-[9px] text-[var(--ink-muted)] mono font-light">schema: customer_a</span>
                   </div>
                 </div>
 
@@ -331,7 +357,7 @@ export default function SaaSVisualizer() {
                   className={`p-4 border rounded transition-all duration-300 flex flex-col justify-between ${
                     simulationType === "ws"
                       ? isNodeActive("app") || isNodeActive("db")
-                        ? "border-[var(--ink)] bg-[var(--cream-dark)]/15"
+                        ? "border-[var(--accent)] bg-[var(--accent-light)]/10"
                         : "border-[var(--border)] opacity-80"
                       : "border-[var(--border-light)] opacity-25 pointer-events-none"
                   }`}
@@ -339,24 +365,24 @@ export default function SaaSVisualizer() {
                   <div className="mb-4">
                     <span className="text-[9px] uppercase tracking-widest mono text-[var(--ink-muted)] block mb-1">Stateful Stream</span>
                     <div className={`p-3 border rounded text-center transition-all bg-[var(--surface)] ${
-                      isNodeActive("app") ? "border-[var(--ink)] shadow bg-[var(--cream)]" : "border-[var(--border)]"
+                      isNodeActive("app") ? "border-[var(--accent)] shadow bg-[var(--accent-light)]/20" : "border-[var(--border)]"
                     }`}>
-                      <Zap className="w-4 h-4 mx-auto mb-1 text-[var(--ink-light)]" />
-                      <span className="text-xs font-semibold block">FastAPI</span>
-                      <span className="text-[9px] text-[var(--ink-muted)] mono">ASGI WebSockets</span>
+                      <Zap className="w-4 h-4 mx-auto mb-1 text-[var(--accent)]" />
+                      <span className="text-xs font-semibold block text-[var(--ink)]">FastAPI</span>
+                      <span className="text-[9px] text-[var(--ink-muted)] mono font-light">ASGI WebSockets</span>
                     </div>
                   </div>
 
                   <div className="flex justify-center text-[var(--border)] my-1.5">
-                    <span className="text-xs">↓</span>
+                    <span className="text-xs font-serif font-bold">↓</span>
                   </div>
 
                   <div className={`p-3 border rounded text-center transition-all bg-[var(--surface)] ${
-                    isNodeActive("db") ? "border-[var(--ink)] shadow bg-[var(--cream)]" : "border-[var(--border)]"
+                    isNodeActive("db") ? "border-[var(--accent)] shadow bg-[var(--accent-light)]/20" : "border-[var(--border)]"
                   }`}>
                     <Database className="w-4 h-4 mx-auto mb-1 text-[var(--ink-light)]" />
-                    <span className="text-xs font-semibold block">Redis DB</span>
-                    <span className="text-[9px] text-[var(--ink-muted)] mono">Pub/Sub Router</span>
+                    <span className="text-xs font-semibold block text-[var(--ink)]">Redis DB</span>
+                    <span className="text-[9px] text-[var(--ink-muted)] mono font-light font-light">Pub/Sub Router</span>
                   </div>
                 </div>
               </div>
@@ -379,13 +405,13 @@ export default function SaaSVisualizer() {
               <button
                 onClick={startSimulation}
                 disabled={isSimulating}
-                className="px-2.5 py-1 text-[10px] mono border border-[var(--border)] rounded hover:bg-[var(--cream)] disabled:opacity-50 transition-colors flex items-center gap-1 font-medium cursor-pointer"
+                className="px-2.5 py-1 text-[10px] mono border border-[var(--border)] rounded hover:bg-[var(--accent-light)]/40 hover:text-[var(--accent)] hover:border-[var(--accent)] disabled:opacity-50 transition-colors flex items-center gap-1 font-medium cursor-pointer"
               >
-                <Play className="w-3 h-3" /> Simulate
+                <Play className="w-3 h-3 text-[var(--accent)]" /> Simulate
               </button>
               <button
                 onClick={resetSimulation}
-                className="px-2.5 py-1 text-[10px] mono border border-[var(--border)] rounded hover:bg-[var(--cream)] transition-colors flex items-center gap-1 font-medium cursor-pointer"
+                className="px-2.5 py-1 text-[10px] mono border border-[var(--border)] rounded hover:bg-[var(--accent-light)]/40 hover:text-[var(--accent)] hover:border-[var(--accent)] transition-colors flex items-center gap-1 font-medium cursor-pointer"
               >
                 <RotateCcw className="w-3 h-3" /> Reset
               </button>
@@ -396,13 +422,13 @@ export default function SaaSVisualizer() {
           <div className="p-4 bg-[var(--ink)] text-[var(--cream)] font-mono text-[11px] overflow-y-auto h-[290px] flex-grow flex flex-col gap-2">
             {logs.length === 0 ? (
               <div className="text-[var(--ink-muted)] my-auto text-center flex flex-col items-center justify-center gap-2">
-                <HelpCircle className="w-8 h-8 opacity-40" />
+                <HelpCircle className="w-8 h-8 opacity-40 text-[var(--accent)]" />
                 <span>Click &quot;Simulate&quot; above to watch how details route through the multi-tenant system.</span>
               </div>
             ) : (
               logs.map((log, idx) => (
                 <div key={idx} className="leading-relaxed border-l-2 border-[var(--border-light)]/20 pl-2 py-0.5 animate-fadeIn">
-                  {log}
+                  {highlightLog(log)}
                 </div>
               ))
             )}

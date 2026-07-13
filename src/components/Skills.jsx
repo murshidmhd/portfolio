@@ -15,7 +15,7 @@ export default function Skills() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8">
         <div>
-          <h2 className="text-xl font-semibold tracking-tight">Skills</h2>
+          <h2 className="text-xl font-semibold tracking-tight text-[var(--ink)]">Skills</h2>
           <p className="text-xs text-[var(--ink-muted)] mt-1">
             Technologies I use in production.
           </p>
@@ -26,10 +26,10 @@ export default function Skills() {
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
-              className={`px-3 py-1.5 rounded text-xs capitalize transition-colors ${
+              className={`px-3 py-1.5 rounded text-xs capitalize transition-colors cursor-pointer ${
                 activeTab === tab
-                  ? "bg-[var(--ink)] text-[var(--cream)]"
-                  : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                  ? "bg-[var(--accent)] text-[var(--cream)]"
+                  : "text-[var(--ink-muted)] hover:text-[var(--accent)]"
               }`}
             >
               {tab}
@@ -43,7 +43,7 @@ export default function Skills() {
         {filteredSkills.map((skill) => (
           <span
             key={skill.name}
-            className="px-4 py-2 text-xs rounded border border-[var(--border)] text-[var(--ink)] bg-[var(--surface)] hover:border-[var(--ink)] transition-colors cursor-default"
+            className="px-4 py-2 text-xs rounded border border-[var(--border)] text-[var(--ink-light)] bg-[var(--surface)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-default"
           >
             {skill.name}
           </span>
@@ -59,7 +59,7 @@ export default function Skills() {
           {learningSkills.map((skill) => (
             <span
               key={skill.name}
-              className="px-4 py-2 text-xs rounded border border-dashed border-[var(--border)] text-[var(--ink-muted)] hover:text-[var(--ink)] hover:border-[var(--ink)] transition-colors cursor-default"
+              className="px-4 py-2 text-xs rounded border border-dashed border-[var(--border)] text-[var(--ink-muted)] hover:text-[var(--accent)] hover:border-[var(--accent)] transition-colors cursor-default"
             >
               {skill.name}
               <span className="ml-2 text-[9px] mono opacity-60">
