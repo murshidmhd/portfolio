@@ -8,30 +8,31 @@
 }
 
 :root {
-  /* Warm magazine cream light theme */
-  --cream: #f6f3ea;
-  --cream-dark: #ebe6d9;
-  --ink: #111111;
-  --ink-light: #3e4246;
-  --ink-muted: #8c887d;
-  --border: #e0dbcf;
-  --border-light: #eae5dc;
-  --surface: #faf9f6;
+  /* Vibrant Sunset Orange Theme (inspired by Budget+ design) */
+  --cream: #faf8f5;
+  --cream-dark: #f0eae1;
+  --ink: #0f0e0c;
+  --ink-light: #3b3630;
+  --ink-muted: #8c8278;
+  --border: #ebdcd0;
+  --border-light: #f5ede6;
+  --surface: #ffffff;
   
-  /* Earthy Editorial Accents */
-  --terracotta: #c9623b;
-  --terracotta-light: #f2e2db;
-  --sage: #5b7667;
-  --sage-light: #e6ede8;
-  --ochre: #dcae1d;
-  --ochre-light: #f7f1db;
+  /* Sunset Accents & Gradients */
+  --orange-primary: #ff5b22;
+  --orange-secondary: #ff8552;
+  --orange-dark: #d84315;
+  --orange-light: #fff0ea;
   
-  --accent: var(--terracotta);
-  --accent-light: var(--terracotta-light);
-  --accent-green: var(--sage);
-  --accent-green-light: var(--sage-light);
-  --accent-yellow: var(--ochre);
-  --accent-yellow-light: var(--ochre-light);
+  --accent: var(--orange-primary);
+  --accent-light: var(--orange-light);
+  --accent-green: #4b6a5a;
+  --accent-green-light: #eef4f1;
+  --accent-yellow: #d4a017;
+  --accent-yellow-light: #faf4e3;
+  
+  --gradient-orange: linear-gradient(135deg, var(--orange-primary) 0%, var(--orange-secondary) 100%);
+  --gradient-dark: linear-gradient(135deg, #181715 0%, #0d0c0a 100%);
 }
 
 body {
@@ -100,3 +101,81 @@ body {
 .divider-line {
   border-top: 1px solid var(--border);
 }
+
+/* Ambient glow blobs */
+.glow-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 0;
+  mix-blend-mode: multiply;
+  background: var(--orange-primary);
+  animation: float 20s ease-in-out infinite alternate;
+}
+
+@keyframes float {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate(30px, -50px) scale(1.2);
+  }
+  100% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+}
+
+.text-gradient {
+  background: var(--gradient-orange);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.card-sunset {
+  background: var(--gradient-orange);
+  color: #ffffff;
+}
+
+.card-dark {
+  background: var(--gradient-dark);
+  color: #ffffff;
+}
+
+/* Diagonal floating glide for the origami paper plane */
+@keyframes glide {
+  0% {
+    transform: translate(-10vw, 85vh) rotate(20deg) scale(0.6);
+    opacity: 0;
+  }
+  5% {
+    opacity: 0.8;
+  }
+  20% {
+    transform: translate(15vw, 65vh) rotate(15deg) scale(0.7);
+  }
+  40% {
+    transform: translate(45vw, 55vh) rotate(25deg) scale(0.8);
+  }
+  60% {
+    transform: translate(65vw, 35vh) rotate(10deg) scale(0.7);
+  }
+  80% {
+    transform: translate(85vw, 20vh) rotate(20deg) scale(0.65);
+    opacity: 0.8;
+  }
+  95% {
+    opacity: 0;
+  }
+  100% {
+    transform: translate(110vw, 5vh) rotate(15deg) scale(0.6);
+    opacity: 0;
+  }
+}
+
+.animate-glide {
+  animation: glide 28s linear infinite;
+}
+
+

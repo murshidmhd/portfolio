@@ -25,13 +25,19 @@ export default function Hero() {
           </h2>
         </div>
         
-        {/* Profile Image */}
-        <div className="relative w-48 h-48 md:w-64 md:h-64 flex-shrink-0">
-          <img
-            src="/profile.png"
-            alt="Muhammed Murshid"
-            className="w-full h-full object-cover rounded-full border border-[var(--border)] hover:border-[var(--accent)] grayscale hover:grayscale-0 transition-all duration-500 shadow-sm"
-          />
+        {/* Profile Image with Capsule (Stadium) Frame & Offset Glow */}
+        <div className="relative w-48 h-64 md:w-64 md:h-84 flex-shrink-0 group">
+          {/* Offset sunset gradient backdrop */}
+          <div className="absolute inset-0 bg-gradient-to-tr from-[var(--orange-primary)] to-[var(--orange-secondary)] rounded-[100px] translate-x-3 translate-y-3 transition-transform duration-500 group-hover:translate-x-1.5 group-hover:translate-y-1.5" />
+          
+          {/* Main Image Container */}
+          <div className="absolute inset-0 border border-[var(--border)] bg-[var(--surface)] rounded-[100px] overflow-hidden shadow-sm">
+            <img
+              src="/profile.png"
+              alt="Muhammed Murshid"
+              className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+          </div>
         </div>
       </div>
 
@@ -90,23 +96,44 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Minimal stats row */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-px mt-14 border border-[var(--border)] rounded overflow-hidden">
-        <div className="bg-[var(--surface)] p-4">
-          <span className="text-[10px] text-[var(--ink-muted)] uppercase tracking-wider block">Stack</span>
-          <span className="text-sm font-medium mt-1 block text-[var(--ink)]">Django · React · FastAPI</span>
+      {/* Minimal stats row styled as a presentation slide dashboard */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-px mt-14 border border-[var(--border)] rounded overflow-hidden shadow-sm">
+        {/* Block 1: Stack (Light) */}
+        <div className="bg-[var(--surface)] p-6 transition-all duration-300 hover:bg-[var(--cream-dark)]/30 group">
+          <span className="text-[10px] text-[var(--ink-muted)] uppercase tracking-wider block font-semibold">Stack</span>
+          <span className="text-sm font-bold mt-2 block text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
+            Django · React · FastAPI
+          </span>
         </div>
-        <div className="bg-[var(--surface)] p-4">
-          <span className="text-[10px] text-[var(--ink-muted)] uppercase tracking-wider block">Focus</span>
-          <span className="text-sm font-medium mt-1 block text-[var(--ink)]">Multi-tenant SaaS</span>
+        
+        {/* Block 2: Focus (Vibrant Orange Gradient) */}
+        <div className="card-sunset p-6 transition-all duration-300 hover:brightness-105 flex flex-col justify-between">
+          <div>
+            <span className="text-[10px] text-[var(--cream)]/80 uppercase tracking-wider block font-semibold">Focus</span>
+            <span className="text-sm font-bold mt-2 block text-white">
+              Multi-tenant SaaS
+            </span>
+          </div>
         </div>
-        <div className="bg-[var(--surface)] p-4">
-          <span className="text-[10px] text-[var(--ink-muted)] uppercase tracking-wider block">Infra</span>
-          <span className="text-sm font-medium mt-1 block text-[var(--ink)]">Docker · AWS · CI/CD</span>
+
+        {/* Block 3: Infra (Light) */}
+        <div className="bg-[var(--surface)] p-6 transition-all duration-300 hover:bg-[var(--cream-dark)]/30 group">
+          <span className="text-[10px] text-[var(--ink-muted)] uppercase tracking-wider block font-semibold">Infra</span>
+          <span className="text-sm font-bold mt-2 block text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
+            Docker · AWS · CI/CD
+          </span>
         </div>
-        <div className="bg-[var(--surface)] p-4">
-          <span className="text-[10px] text-[var(--ink-muted)] uppercase tracking-wider block">Real-time</span>
-          <span className="text-sm font-medium mt-1 block text-[var(--ink)]">WebSockets · Redis</span>
+
+        {/* Block 4: Real-time (Dark Charcoal Gradient) */}
+        <div className="card-dark p-6 transition-all duration-300 hover:brightness-110 flex flex-col justify-between relative overflow-hidden">
+          {/* Subtle background glow */}
+          <div className="absolute -right-4 -bottom-4 w-12 h-12 rounded-full bg-[var(--orange-primary)] opacity-40 blur-lg" />
+          <div className="relative z-10">
+            <span className="text-[10px] text-[var(--cream)]/60 uppercase tracking-wider block font-semibold">Real-time</span>
+            <span className="text-sm font-bold mt-2 block text-[var(--orange-secondary)]">
+              WebSockets · Redis
+            </span>
+          </div>
         </div>
       </div>
 
