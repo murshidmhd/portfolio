@@ -5,7 +5,7 @@ export const coreSkills = [
   { name: "django-tenants", category: "backend" },
   { name: "FastAPI", category: "backend" },
   { name: "Django Channels", category: "backend" },
-  { name: "Gemini AI", category: "backend" },
+  { name: "Celery", category: "backend" },
   { name: "Razorpay", category: "backend" },
   { name: "PostgreSQL", category: "devops" },
   { name: "Redis", category: "devops" },

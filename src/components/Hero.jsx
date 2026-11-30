@@ -23,8 +23,8 @@ const highlights = [
     variant: "light",
   },
   {
-    label: "REAL-TIME & AI",
-    value: "WebSockets · Redis · RAG",
+    label: "REAL-TIME & ASYNC",
+    value: "WebSockets · Redis · Celery",
     icon: Zap,
     variant: "dark",
   },
@@ -54,7 +54,7 @@ export default function Hero() {
 
           {/* Bio */}
           <p className="text-sm sm:text-base text-[var(--ink-light)] max-w-xl mt-5 leading-relaxed">
-            I design and ship high-converting business websites, multi-tenant SaaS platforms, and AI-powered Python backends. Clean architecture, fast delivery, zero bloat.
+            I design and ship high-converting business websites, multi-tenant SaaS platforms, and scalable Python backends. Clean architecture, fast delivery, zero bloat.
           </p>
 
           {/* Primary Actions & Socials */}

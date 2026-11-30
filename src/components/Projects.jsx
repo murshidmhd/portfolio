@@ -18,8 +18,8 @@ const services = [
   },
   {
     num: "03",
-    title: "AI & RAG Automation",
-    desc: "Custom document chatbots, vector search (pgvector), and async Celery + Redis pipelines.",
+    title: "Backend APIs & Automation",
+    desc: "High-throughput REST APIs, payment integrations, and async Celery + Redis task pipelines.",
     icon: Cpu,
   },
 ];
@@ -27,39 +27,21 @@ const services = [
 const projects = [
   {
     title: "PathWise",
-    subtitle: "Multi-Tenant AI Career Guidance SaaS",
+    subtitle: "Multi-Tenant Career Guidance SaaS",
     status: "live",
     description:
-      "A multi-tenant career guidance platform for colleges. Students take psychometric assessments, receive AI-generated career roadmaps, and book real-time video consultations with mentors inside isolated tenant schemas.",
+      "A multi-tenant career guidance platform for colleges. Students take psychometric assessments, receive personalized career roadmaps, and book real-time video consultations with mentors inside isolated tenant schemas.",
     highlights: [
       "Multi-tenant architecture — isolated data schema per institution",
-      "AI-powered career roadmaps generated from psychometric assessments",
+      "Automated career roadmaps generated from psychometric assessments",
       "Real-time WebSocket chat and video consultations",
       "Integrated wallet system with Razorpay payment verification",
     ],
-    tech: ["React", "Django REST", "FastAPI", "PostgreSQL", "Redis", "Docker", "WebSockets", "Gemini AI"],
+    tech: ["React", "Django REST", "FastAPI", "PostgreSQL", "Redis", "Docker", "WebSockets"],
     links: {
       github: "https://github.com/murshidmhd/PathWise_backend",
     },
     image: "/pathwise.png",
-  },
-  {
-    title: "DocuPulse",
-    subtitle: "Enterprise RAG & Document Intelligence",
-    status: "building",
-    description:
-      "High-throughput document intelligence API and streaming frontend built for instant semantic retrieval across large PDF knowledge bases using vector embeddings and background worker queues.",
-    highlights: [
-      "Asynchronous PDF ingestion and chunking pipeline via Celery + Redis",
-      "Hybrid semantic vector search powered by PostgreSQL pgvector",
-      "Streaming FastAPI endpoints with low-latency citation tracking",
-      "Containerized deployment with Docker and automated Pytest suite",
-    ],
-    tech: ["FastAPI", "PostgreSQL", "pgvector", "Celery", "Redis", "React", "Docker", "Pytest"],
-    links: {
-      github: "https://github.com/murshidmhd/",
-    },
-    image: null,
   },
   {
     title: "the_book",
