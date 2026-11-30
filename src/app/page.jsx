@@ -73,8 +73,9 @@ export default function Home() {
 
       {/* Footer */}
       <footer className="border-t border-[var(--border)] bg-[var(--surface)]">
-        <div className="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between text-xs text-[var(--ink-muted)]">
+        <div className="max-w-6xl mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[var(--ink-muted)]">
           <span>© {new Date().getFullYear()} Muhammed Murshid</span>
+          <span className="italic text-[var(--ink-light)]">Be kind, not too kind.</span>
           <span className="mono text-[10px]">React · Django · FastAPI · Docker</span>
         </div>
       </footer>
