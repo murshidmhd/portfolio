@@ -6,10 +6,23 @@ import Skills from "@/components/Skills";
 import Projects from "@/components/Projects";
 import Contact from "@/components/Contact";
 import PaperAirplane from "@/components/PaperAirplane";
+import { FallingLeaves } from "falling-leaves/react";
 
 export default function Home() {
   return (
     <main className="relative min-h-screen w-full bg-[var(--cream)] overflow-x-hidden">
+
+      {/* Falling Autumn Leaves */}
+      <FallingLeaves
+        fullScreen
+        count={18}
+        size={[12, 22]}
+        speed={[0.5, 1.1]}
+        opacity={0.45}
+        zIndex={5}
+        shapes={["maple", "ginkgo"]}
+        colors={["#E06D44", "#D97757", "#F2A65A", "#C85A32"]}
+      />
 
       {/* Background Ambient Glows */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
