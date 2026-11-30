@@ -18,8 +18,8 @@ export default function Home() {
         count={18}
         size={[12, 22]}
         speed={[0.5, 1.1]}
-        opacity={0.45}
-        zIndex={5}
+        opacity={0.55}
+        zIndex={20}
         shapes={["maple", "ginkgo"]}
         colors={["#E06D44", "#D97757", "#F2A65A", "#C85A32"]}
       />
